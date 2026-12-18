@@ -157,6 +157,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const tabRegister = document.getElementById("tab-register");
   const loginForm = document.getElementById("login-form");
   const registerForm = document.getElementById("register-form");
+  const privacyConsent = document.getElementById("privacy-consent-checkbox");
+  const authSubmitButtons = document.querySelectorAll(".auth-submit");
   const userUidEl = document.getElementById("user-uid");
   const copyUidBtn = document.getElementById("copy-uid-btn");
 
@@ -176,10 +178,25 @@ document.addEventListener("DOMContentLoaded", () => {
     if (cancelEditBtn) cancelEditBtn.classList.add("hidden");
   }
 
+  function updateAuthButtons() {
+    const accepted = Boolean(privacyConsent?.checked);
+    authSubmitButtons.forEach((button) => {
+      button.disabled = !accepted;
+      button.title = accepted ? "" : "Marque o aceite da Política de Privacidade para continuar.";
+    });
+  }
+
+  if (privacyConsent) {
+    privacyConsent.addEventListener("change", updateAuthButtons);
+    updateAuthButtons();
+  }
+
   if (tabLogin && tabRegister && loginForm && registerForm) {
     tabLogin.addEventListener("click", () => {
       tabLogin.classList.add("active");
       tabRegister.classList.remove("active");
+      tabLogin.setAttribute("aria-selected", "true");
+      tabRegister.setAttribute("aria-selected", "false");
       loginForm.classList.remove("hidden");
       registerForm.classList.add("hidden");
       setMsg(authStatus, "");
@@ -188,6 +205,8 @@ document.addEventListener("DOMContentLoaded", () => {
     tabRegister.addEventListener("click", () => {
       tabRegister.classList.add("active");
       tabLogin.classList.remove("active");
+      tabRegister.setAttribute("aria-selected", "true");
+      tabLogin.setAttribute("aria-selected", "false");
       registerForm.classList.remove("hidden");
       loginForm.classList.add("hidden");
       setMsg(authStatus, "");
@@ -222,7 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
           document.getElementById("register-email").value.trim(),
           document.getElementById("register-password").value
         );
-        setMsg(authStatus, "Conta criada! Aguarde a liberação do seu UID.", "success");
+        setMsg(authStatus, "Conta criada! Você já pode entrar no sistema. A permissão de ADM é concedida separadamente.", "success");
       } catch (err) {
         console.error("Erro ao criar conta:", err);
         setMsg(

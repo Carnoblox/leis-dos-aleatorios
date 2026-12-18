@@ -3,111 +3,95 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel ADM — Tribunal da Comunidade</title>
+  <meta name="theme-color" content="#0b1220" />
+  <title>Acesso administrativo — Tribunal da Comunidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <header>
-    <div class="kicker">Acesso Restrito • Administração</div>
-    <h1>Painel do ADM</h1>
-    <p>Autenticação via Firebase com liberação por lista de permissões (Firestore).</p>
-    <div class="header-actions">
-      <a href="index.html" class="btn-secondary btn-link">Voltar ao Diário Oficial</a>
-    </div>
-  </header>
-
-  <main>
-    <section id="auth-card" class="card">
-      <div class="auth-tabs">
-        <button id="tab-login" type="button" class="tab-btn active">Entrar</button>
-        <button id="tab-register" type="button" class="tab-btn">Criar conta</button>
+<body class="admin-page">
+  <div class="auth-shell">
+    <aside class="auth-brand-panel">
+      <a class="brand-lockup" href="index.html" aria-label="Voltar ao Diário Oficial">
+        <span class="brand-mark">TC</span>
+        <span><strong>Tribunal</strong><small>da Comunidade</small></span>
+      </a>
+      <div class="auth-brand-copy">
+        <span class="eyebrow">Área restrita</span>
+        <h1>Administre as normas com clareza e segurança.</h1>
+        <p>Um espaço reservado para publicar, revisar e manter atualizado o Diário Oficial da comunidade.</p>
       </div>
+      <div class="auth-benefits">
+        <div><span class="benefit-icon">✓</span><span><strong>Controle por permissão</strong><small>Acesso liberado individualmente por UID.</small></span></div>
+        <div><span class="benefit-icon">↗</span><span><strong>Atualização em tempo real</strong><small>As leis publicadas aparecem no diário imediatamente.</small></span></div>
+        <div><span class="benefit-icon">◈</span><span><strong>Autenticação protegida</strong><small>Gerenciada pelo Firebase Authentication.</small></span></div>
+      </div>
+      <a class="back-link light-link" href="index.html">← Ver Diário Oficial</a>
+    </aside>
 
-      <form id="login-form" class="admin-form">
-        <label for="login-email">E-mail</label>
-        <input type="email" id="login-email" required placeholder="seu-email@exemplo.com" />
-        <label for="login-password">Senha</label>
-        <input type="password" id="login-password" required placeholder="Sua senha..." />
-        <button type="submit" class="btn-primary">Entrar no Painel</button>
-      </form>
-
-      <form id="register-form" class="admin-form hidden">
-        <div class="security-note">
-          <strong>Segurança ativa:</strong> qualquer pessoa pode criar conta aqui, mas <strong>ninguém consegue publicar, editar ou apagar leis</strong> até que o juiz adicione o <strong>UID</strong> da conta na coleção <code>admins</code> com <code>ativo: true</code>.
+    <main class="auth-content">
+      <div class="mobile-brand"><span class="brand-mark">TC</span><strong>Tribunal da Comunidade</strong></div>
+      <section id="auth-card" class="auth-card" aria-labelledby="auth-title">
+        <div class="auth-card-header">
+          <span class="eyebrow">Painel administrativo</span>
+          <h2 id="auth-title">Bem-vindo de volta</h2>
+          <p>Entre com suas credenciais ou crie uma conta para acessar o sistema.</p>
         </div>
-        <label for="register-email">E-mail</label>
-        <input type="email" id="register-email" required placeholder="seu-email@exemplo.com" />
-        <label for="register-password">Senha (mín. 6 caracteres)</label>
-        <input type="password" id="register-password" minlength="6" required placeholder="Crie uma senha forte..." />
-        <button type="submit" class="btn-primary">Criar conta</button>
-      </form>
 
-      <p id="auth-status" class="status-msg" aria-live="polite"></p>
-    </section>
-
-    <section id="pending-card" class="card hidden">
-      <div class="admin-topbar">
-        <h3>Aguardando Aprovação de ADM</h3>
-        <button id="pending-logout-btn" type="button" class="btn-outline">Sair</button>
-      </div>
-      <p>Sua conta está autenticada, mas ainda não foi liberada para editar o Diário Oficial.</p>
-      <p>Envie o seu <strong>UID</strong> abaixo para o responsável pelo Firebase ativar seu acesso na coleção <code>admins</code>:</p>
-      <div class="uid-box">
-        <code id="user-uid"></code>
-        <button id="copy-uid-btn" type="button" class="btn-outline">Copiar UID</button>
-      </div>
-    </section>
-
-    <section id="admin-panel" class="card hidden">
-      <div class="admin-topbar">
-        <h3>Área Liberada do ADM</h3>
-        <button id="logout-btn" type="button" class="btn-outline">Sair</button>
-      </div>
-      <p>Publique, edite ou remova leis diretamente no banco de dados. As alterações aparecem em tempo real no Diário Oficial.</p>
-
-      <form id="law-builder-form" class="admin-form">
-        <input type="hidden" id="law-doc-id" />
-
-        <label for="law-number">Número da Lei (ex.: 001, 002)</label>
-        <input type="text" id="law-number" placeholder="001" required />
-
-        <label for="law-date">Data da Lei (ex.: 20 de dezembro de 2026)</label>
-        <input type="text" id="law-date" required />
-
-        <label for="law-status">Status</label>
-        <input type="text" id="law-status" value="Em vigor" required />
-
-        <label for="law-ementa">Ementa</label>
-        <textarea id="law-ementa" rows="3" placeholder="Resumo da conduta regulada e da penalidade..." required></textarea>
-
-        <label for="law-art1">Art. 1º (Conduta / Infração)</label>
-        <textarea id="law-art1" rows="3" placeholder="Constitui infração disciplinar..." required></textarea>
-
-        <label for="law-penalty">Art. 2º / Penalidades e Regras</label>
-        <textarea id="law-penalty" rows="4" placeholder="Aplica-se a penalidade de..." required></textarea>
-
-        <label for="law-author">Autoridade / Assinatura</label>
-        <input type="text" id="law-author" placeholder="Ex.: Administração do Tribunal da Comunidade" required />
-
-        <div class="form-actions">
-          <button type="submit" id="save-law-btn" class="btn-primary">Publicar Lei no Diário Oficial</button>
-          <button type="button" id="cancel-edit-btn" class="btn-outline hidden">Cancelar edição</button>
+        <div class="auth-tabs" role="tablist" aria-label="Opções de acesso">
+          <button id="tab-login" type="button" class="tab-btn active" role="tab" aria-selected="true">Entrar</button>
+          <button id="tab-register" type="button" class="tab-btn" role="tab" aria-selected="false">Criar conta</button>
         </div>
-      </form>
-      <p id="publish-status" class="status-msg" aria-live="polite"></p>
 
-      <hr class="divider" />
-      <h4>Leis Publicadas</h4>
-      <div id="admin-laws-list" class="admin-laws-list">
-        <p class="loading-msg">Carregando leis...</p>
-      </div>
-    </section>
-  </main>
+        <form id="login-form" class="admin-form" autocomplete="on">
+          <div class="field-group"><label for="login-email">E-mail</label><input type="email" id="login-email" autocomplete="email" required placeholder="voce@exemplo.com" /></div>
+          <div class="field-group"><label for="login-password">Senha</label><input type="password" id="login-password" autocomplete="current-password" required placeholder="Digite sua senha" /></div>
+          <button type="submit" class="btn-primary auth-submit" disabled>Entrar no painel <span>→</span></button>
+        </form>
 
-  <footer>
-    Tribunal da Comunidade • Painel Administrativo
-  </footer>
+        <form id="register-form" class="admin-form hidden" autocomplete="on">
+          <div class="security-note"><span class="note-icon">i</span><span>A conta fica ativa assim que é criada. A permissão para publicar, editar ou remover leis é concedida separadamente por um administrador autorizado.</span></div>
+          <div class="field-group"><label for="register-email">E-mail</label><input type="email" id="register-email" autocomplete="email" required placeholder="voce@exemplo.com" /></div>
+          <div class="field-group"><label for="register-password">Senha <small>(mínimo de 6 caracteres)</small></label><input type="password" id="register-password" autocomplete="new-password" minlength="6" required placeholder="Crie uma senha forte" /></div>
+          <button type="submit" class="btn-primary auth-submit" disabled>Criar minha conta <span>→</span></button>
+        </form>
 
+        <div class="privacy-consent">
+          <label class="check-row" for="privacy-consent-checkbox">
+            <input type="checkbox" id="privacy-consent-checkbox" />
+            <span class="custom-check" aria-hidden="true"></span>
+            <span>Li e aceito a <a href="privacy.html">Política de Privacidade</a> e autorizo o uso dos dados necessários para autenticação e uso do sistema.</span>
+          </label>
+        </div>
+        <p id="auth-status" class="status-msg" aria-live="polite"></p>
+      </section>
+
+      <section id="pending-card" class="card pending-card hidden">
+        <div class="admin-topbar"><div><span class="eyebrow">Próximo passo</span><h2>Acesso ativo</h2></div><button id="pending-logout-btn" type="button" class="btn-outline">Sair</button></div>
+        <p>Sua conta está autenticada e pode ser usada normalmente. A permissão de ADM é uma etapa separada, concedida apenas por um administrador autorizado.</p>
+        <p>Se precisar solicitar promoção para ADM, envie este UID ao responsável pelo Firebase:</p>
+        <div class="uid-box"><code id="user-uid"></code><button id="copy-uid-btn" type="button" class="btn-outline">Copiar UID</button></div>
+      </section>
+
+      <section id="admin-panel" class="card admin-panel hidden">
+        <div class="admin-topbar"><div><span class="eyebrow">Área liberada</span><h2>Gestão do Diário</h2></div><button id="logout-btn" type="button" class="btn-outline">Sair</button></div>
+        <p>Publique, edite ou remova leis. As alterações aparecem em tempo real no Diário Oficial.</p>
+        <form id="law-builder-form" class="admin-form">
+          <input type="hidden" id="law-doc-id" />
+          <div class="form-grid"><div class="field-group"><label for="law-number">Número da lei</label><input type="text" id="law-number" placeholder="001" required /></div><div class="field-group"><label for="law-date">Data da lei</label><input type="text" id="law-date" placeholder="20 de dezembro de 2026" required /></div></div>
+          <div class="field-group"><label for="law-status">Status</label><input type="text" id="law-status" value="Em vigor" required /></div>
+          <div class="field-group"><label for="law-ementa">Ementa</label><textarea id="law-ementa" rows="3" required placeholder="Resumo da conduta regulada e da penalidade..."></textarea></div>
+          <div class="field-group"><label for="law-art1">Art. 1º · Conduta / infração</label><textarea id="law-art1" rows="3" required placeholder="Constitui infração disciplinar..."></textarea></div>
+          <div class="field-group"><label for="law-penalty">Art. 2º · Penalidades e regras</label><textarea id="law-penalty" rows="4" required placeholder="Aplica-se a penalidade de..."></textarea></div>
+          <div class="field-group"><label for="law-author">Autoridade / assinatura</label><input type="text" id="law-author" required placeholder="Administração do Tribunal da Comunidade" /></div>
+          <div class="form-actions"><button type="submit" id="save-law-btn" class="btn-primary">Publicar no Diário <span>→</span></button><button type="button" id="cancel-edit-btn" class="btn-outline hidden">Cancelar edição</button></div>
+        </form>
+        <p id="publish-status" class="status-msg" aria-live="polite"></p><hr class="divider" /><h3>Leis publicadas</h3><div id="admin-laws-list" class="admin-laws-list"><p class="loading-msg">Carregando leis...</p></div>
+      </section>
+      <footer>Tribunal da Comunidade <span>·</span> Acesso protegido</footer>
+    </main>
+  </div>
   <script type="module" src="script.js"></script>
 </body>
 </html>
