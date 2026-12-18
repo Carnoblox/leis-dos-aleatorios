@@ -190,3 +190,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .brand-mark { object-fit: cover; object-position: center; padding: 0; }
 .hero-seal img { width: 108px; height: 108px; display: block; object-fit: cover; object-position: center; border-radius: 50%; }
 @media (max-width: 650px) { .hero-seal img { width: 92px; height: 92px; } }
+
+.footer-nav { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px 20px; }
+.footer-nav a { color: var(--muted); font-size: .74rem; font-weight: 700; text-decoration: none; }
+.footer-nav a:hover { color: var(--blue); }
+.admin-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(100%, 780px) !important; margin: 24px auto 0; color: #9aa4b3; font-size: .7rem; }
+@media (max-width: 600px) { .footer-nav { justify-content: flex-start; gap: 8px 14px; } .admin-footer { align-items: flex-start; flex-direction: column; } }
