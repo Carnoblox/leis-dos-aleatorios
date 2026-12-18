@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel ADM — Tribunal da Comunidade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="kicker">Acesso Restrito • Administração</div>
+    <h1>Painel do ADM</h1>
+    <p>Autenticação via Firebase com liberação por lista de permissões (Firestore).</p>
+    <div class="header-actions">
+      <a href="index.html" class="btn-secondary btn-link">Voltar ao Diário Oficial</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth-card" class="card">
+      <div class="auth-tabs">
+        <button id="tab-login" type="button" class="tab-btn active">Entrar</button>
+        <button id="tab-register" type="button" class="tab-btn">Criar conta</button>
+      </div>
+
+      <form id="login-form" class="admin-form">
+        <label for="login-email">E-mail</label>
+        <input type="email" id="login-email" required placeholder="seu-email@exemplo.com" />
+        <label for="login-password">Senha</label>
+        <input type="password" id="login-password" required placeholder="Sua senha..." />
+        <button type="submit" class="btn-primary">Entrar no Painel</button>
+      </form>
+
+      <form id="register-form" class="admin-form hidden">
+        <div class="security-note">
+          <strong>Segurança ativa:</strong> qualquer pessoa pode criar conta aqui, mas <strong>ninguém consegue publicar, editar ou apagar leis</strong> até que o proprietário do Firebase adicione o <strong>UID</strong> da conta na coleção <code>admins</code> com <code>ativo: true</code>.
+        </div>
+        <label for="register-email">E-mail</label>
+        <input type="email" id="register-email" required placeholder="seu-email@exemplo.com" />
+        <label for="register-password">Senha (mín. 6 caracteres)</label>
+        <input type="password" id="register-password" minlength="6" required placeholder="Crie uma senha forte..." />
+        <button type="submit" class="btn-primary">Criar conta</button>
+      </form>
+
+      <p id="auth-status" class="status-msg" aria-live="polite"></p>
+    </section>
+
+    <section id="pending-card" class="card hidden">
+      <div class="admin-topbar">
+        <h3>Aguardando Aprovação de ADM</h3>
+        <button id="pending-logout-btn" type="button" class="btn-outline">Sair</button>
+      </div>
+      <p>Sua conta está autenticada, mas ainda não foi liberada para editar o Diário Oficial.</p>
+      <p>Envie o seu <strong>UID</strong> abaixo para o responsável pelo Firebase ativar seu acesso na coleção <code>admins</code>:</p>
+      <div class="uid-box">
+        <code id="user-uid"></code>
+        <button id="copy-uid-btn" type="button" class="btn-outline">Copiar UID</button>
+      </div>
+    </section>
+
+    <section id="admin-panel" class="card hidden">
+      <div class="admin-topbar">
+        <h3>Área Liberada do ADM</h3>
+        <button id="logout-btn" type="button" class="btn-outline">Sair</button>
+      </div>
+      <p>Publique, edite ou remova leis diretamente no banco de dados. As alterações aparecem em tempo real no Diário Oficial.</p>
+
+      <form id="law-builder-form" class="admin-form">
+        <input type="hidden" id="law-doc-id" />
+
+        <label for="law-number">Número da Lei (ex.: 001, 002)</label>
+        <input type="text" id="law-number" placeholder="001" required />
+
+        <label for="law-date">Data da Lei (ex.: 20 de dezembro de 2026)</label>
+        <input type="text" id="law-date" required />
+
+        <label for="law-status">Status</label>
+        <input type="text" id="law-status" value="Em vigor" required />
+
+        <label for="law-ementa">Ementa</label>
+        <textarea id="law-ementa" rows="3" placeholder="Resumo da conduta regulada e da penalidade..." required></textarea>
+
+        <label for="law-art1">Art. 1º (Conduta / Infração)</label>
+        <textarea id="law-art1" rows="3" placeholder="Constitui infração disciplinar..." required></textarea>
+
+        <label for="law-penalty">Art. 2º / Penalidades e Regras</label>
+        <textarea id="law-penalty" rows="4" placeholder="Aplica-se a penalidade de..." required></textarea>
+
+        <label for="law-author">Autoridade / Assinatura</label>
+        <input type="text" id="law-author" placeholder="Ex.: Administração do Tribunal da Comunidade" required />
+
+        <div class="form-actions">
+          <button type="submit" id="save-law-btn" class="btn-primary">Publicar Lei no Diário Oficial</button>
+          <button type="button" id="cancel-edit-btn" class="btn-outline hidden">Cancelar edição</button>
+        </div>
+      </form>
+      <p id="publish-status" class="status-msg" aria-live="polite"></p>
+
+      <hr class="divider" />
+      <h4>Leis Publicadas</h4>
+      <div id="admin-laws-list" class="admin-laws-list">
+        <p class="loading-msg">Carregando leis...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Tribunal da Comunidade • Painel Administrativo
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tribunal da Comunidade — Diário Oficial</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="kicker">Publicação Oficial • Comunidade</div>
+    <h1>Tribunal da Comunidade</h1>
+    <p>Diário Oficial de normas, infrações disciplinares e deliberações vigentes.</p>
+    <div class="header-actions">
+      <button id="copy-link-btn" class="btn-secondary" type="button">Copiar link oficial</button>
+      <a href="admin.html" class="btn-secondary btn-link">Área do ADM</a>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#leis-container">Leis em Vigor</a>
+    <a href="#denuncias">Denúncias e Propostas</a>
+    <a href="#jurisdicao">Jurisdição</a>
+    <a href="admin.html">Painel ADM</a>
+  </nav>
+
+  <main>
+    <section class="search-bar" aria-label="Buscar leis">
+      <input type="search" id="search-input" placeholder="Buscar por número, termo ou infração (ex.: Gancho Fantasma, 12 horas)..." />
+      <span id="search-count" class="search-count"></span>
+    </section>
+
+    <div id="leis-container">
+      <p class="loading-msg">Carregando leis do Diário Oficial...</p>
+    </div>
+
+    <section id="denuncias" class="card">
+      <h3>Denúncias e Propostas de Lei</h3>
+      <ul class="info-list">
+        <li><strong>Denúncia pública:</strong> envie diretamente no grupo <em>Tribunal</em>.</li>
+        <li><strong>Denúncia privada:</strong> envie diretamente para um ADM (do Tribunal ou da Comunidade).</li>
+        <li><strong>Adição ou remoção de leis:</strong> sugestões para criar ou revogar alguma lei podem ser feitas diretamente no grupo <em>Tribunal</em>.</li>
+        <li><strong>Versão offline:</strong> caso não confie no link para acessar as leis, solicite aos ADMs um documento com todas as leis — ciente de que a versão em documento não acompanha atualizações em tempo real.</li>
+      </ul>
+    </section>
+
+    <section id="jurisdicao" class="card">
+      <h3>Jurisdição e Funcionamento</h3>
+      <p>
+        As normas aqui publicadas aplicam-se a todos os integrantes da Comunidade, sendo as infrações apuradas e intimadas na sede do grupo <strong>Tribunal</strong>.
+      </p>
+      <p class="link-note">
+        Endereço oficial: <a href="https://Carnoblox.github.io/leis-dos-aleatorios" target="_blank" rel="noopener">Carnoblox.github.io/leis-dos-aleatorios</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Tribunal da Comunidade • Diário Oficial Atualizável
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
