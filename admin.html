@@ -14,21 +14,21 @@
 <body class="admin-page">
   <div class="auth-shell">
     <aside class="auth-brand-panel">
-      <a class="brand-lockup" href="index.html" aria-label="Voltar ao Diário Oficial">
+      <a class="brand-lockup" href="index.html" aria-label="Voltar ao Quadro de Leis">
         <img class="brand-mark" src="logo-tribunal.jpg" alt="Emblema do Tribunal da Comunidade" />
         <span><strong>Tribunal</strong><small>da Comunidade</small></span>
       </a>
       <div class="auth-brand-copy">
         <span class="eyebrow">Área restrita</span>
         <h1>Administre as normas com clareza e segurança.</h1>
-        <p>Um espaço reservado para publicar, revisar e manter atualizado o Diário Oficial da comunidade.</p>
+        <p>Um espaço reservado para publicar, revisar e manter atualizado o Quadro de Leis da comunidade.</p>
       </div>
       <div class="auth-benefits">
         <div><span class="benefit-icon">✓</span><span><strong>Controle por permissão</strong><small>Acesso liberado individualmente por UID.</small></span></div>
-        <div><span class="benefit-icon">↗</span><span><strong>Atualização em tempo real</strong><small>As leis publicadas aparecem no diário imediatamente.</small></span></div>
+        <div><span class="benefit-icon">↗</span><span><strong>Atualização em tempo real</strong><small>As leis publicadas aparecem no quadro imediatamente.</small></span></div>
         <div><span class="benefit-icon">◈</span><span><strong>Autenticação protegida</strong><small>Gerenciada pelo Firebase Authentication.</small></span></div>
       </div>
-      <a class="back-link light-link" href="index.html">← Ver Diário Oficial</a>
+      <a class="back-link light-link" href="index.html">← Ver Quadro de Leis</a>
     </aside>
 
     <main class="auth-content">
@@ -76,8 +76,8 @@
       </section>
 
       <section id="admin-panel" class="card admin-panel hidden">
-        <div class="admin-topbar"><div><span class="eyebrow">Área liberada</span><h2>Gestão do Diário</h2></div><button id="logout-btn" type="button" class="btn-outline">Sair</button></div>
-        <p>Publique, edite ou remova leis. As alterações aparecem em tempo real no Diário Oficial.</p>
+        <div class="admin-topbar"><div><span class="eyebrow">Área liberada</span><h2>Gestão do Quadro</h2></div><button id="logout-btn" type="button" class="btn-outline">Sair</button></div>
+        <p>Publique, edite ou remova leis. As alterações aparecem em tempo real no Quadro de Leis.</p>
         <form id="law-builder-form" class="admin-form">
           <input type="hidden" id="law-doc-id" />
           <div class="form-grid"><div class="field-group"><label for="law-number">Número da lei</label><input type="text" id="law-number" placeholder="001" required /></div><div class="field-group"><label for="law-date">Data da lei</label><input type="text" id="law-date" placeholder="20 de dezembro de 2026" required /></div></div>
@@ -86,11 +86,11 @@
           <div class="field-group"><label for="law-art1">Art. 1º · Conduta / infração</label><textarea id="law-art1" rows="3" required placeholder="Constitui infração disciplinar..."></textarea></div>
           <div class="field-group"><label for="law-penalty">Art. 2º · Penalidades e regras</label><textarea id="law-penalty" rows="4" required placeholder="Aplica-se a penalidade de..."></textarea></div>
           <div class="field-group"><label for="law-author">Autoridade / assinatura</label><input type="text" id="law-author" required placeholder="Administração do Tribunal da Comunidade" /></div>
-          <div class="form-actions"><button type="submit" id="save-law-btn" class="btn-primary">Publicar no Diário <span>→</span></button><button type="button" id="cancel-edit-btn" class="btn-outline hidden">Cancelar edição</button></div>
+          <div class="form-actions"><button type="submit" id="save-law-btn" class="btn-primary">Publicar no Quadro <span>→</span></button><button type="button" id="cancel-edit-btn" class="btn-outline hidden">Cancelar edição</button></div>
         </form>
         <p id="publish-status" class="status-msg" aria-live="polite"></p><hr class="divider" /><h3>Leis publicadas</h3><div id="admin-laws-list" class="admin-laws-list"><p class="loading-msg">Carregando leis...</p></div>
       </section>
-      <footer class="admin-footer"><span>Acesso protegido</span><nav class="footer-nav" aria-label="Links úteis"><a href="https://www.whatsapp.com/" target="_blank" rel="noopener">WhatsApp</a><a href="index.html">Diário Oficial</a><a href="privacy.html">Política de Privacidade</a></nav></footer>
+      <footer class="admin-footer"><span>Acesso protegido</span><nav class="footer-nav" aria-label="Links úteis"><a href="https://www.whatsapp.com/" target="_blank" rel="noopener">WhatsApp</a><a href="index.html">Quadro de Leis</a><a href="privacy.html">Política de Privacidade</a></nav></footer>
     </main>
   </div>
   <script type="module" src="script.js"></script>

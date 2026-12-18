@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
       (snapshot) => {
         container.innerHTML = "";
         if (snapshot.empty) {
-          container.innerHTML = `<div class="card"><p>Nenhuma lei publicada ainda no Diário Oficial.</p></div>`;
+          container.innerHTML = `<div class="card"><p>Nenhuma lei publicada ainda no Quadro de Leis.</p></div>`;
           return;
         }
 
@@ -174,7 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (lawDocIdInput) lawDocIdInput.value = "";
     const statusInput = document.getElementById("law-status");
     if (statusInput) statusInput.value = "Em vigor";
-    if (saveLawBtn) saveLawBtn.textContent = "Publicar Lei no Diário Oficial";
+    if (saveLawBtn) saveLawBtn.textContent = "Publicar Lei no Quadro de Leis";
     if (cancelEditBtn) cancelEditBtn.classList.add("hidden");
   }
 
@@ -241,7 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
           document.getElementById("register-email").value.trim(),
           document.getElementById("register-password").value
         );
-        setMsg(authStatus, "Conta criada! Redirecionando para o Diário Oficial...", "success");
+        setMsg(authStatus, "Conta criada! Redirecionando para o Quadro de Leis...", "success");
         setTimeout(() => {
           window.location.href = "index.html";
         }, 700);
@@ -402,7 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ...payload,
             criadaEm: serverTimestamp()
           });
-          setMsg(publishStatus, "Lei publicada com sucesso no Diário Oficial!", "success");
+          setMsg(publishStatus, "Lei publicada com sucesso no Quadro de Leis!", "success");
         }
         resetLawForm();
       } catch (err) {
