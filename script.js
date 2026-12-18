@@ -241,7 +241,10 @@ document.addEventListener("DOMContentLoaded", () => {
           document.getElementById("register-email").value.trim(),
           document.getElementById("register-password").value
         );
-        setMsg(authStatus, "Conta criada! Você já pode entrar no sistema. A permissão de ADM é concedida separadamente.", "success");
+        setMsg(authStatus, "Conta criada! Redirecionando para o Diário Oficial...", "success");
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 700);
       } catch (err) {
         console.error("Erro ao criar conta:", err);
         setMsg(
