@@ -186,3 +186,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .privacy-document p { color: var(--muted); font-size: .9rem; }
 .privacy-document .lead { max-width: 680px; font-size: 1rem; }
 @media (prefers-color-scheme: dark) { .privacy-document h1, .privacy-document h2 { color: var(--ink); } }
+
+.brand-mark { object-fit: cover; object-position: center; padding: 0; }
+.hero-seal img { width: 108px; height: 108px; display: block; object-fit: cover; object-position: center; border-radius: 50%; }
+@media (max-width: 650px) { .hero-seal img { width: 92px; height: 92px; } }
