@@ -35,6 +35,19 @@ function setMsg(el, text, type = "") {
   el.className = type ? `status-msg ${type}` : "status-msg";
 }
 
+function getAuthErrorMessage(err, fallback) {
+  const messages = {
+    "auth/email-already-in-use": "Este e-mail já possui uma conta. Tente entrar ou use outro e-mail.",
+    "auth/invalid-email": "Informe um endereço de e-mail válido.",
+    "auth/weak-password": "A senha precisa ter pelo menos 6 caracteres.",
+    "auth/operation-not-allowed": "O cadastro por e-mail e senha está desativado no Firebase. Ative-o no Console do Firebase.",
+    "auth/too-many-requests": "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
+    "auth/invalid-credential": "E-mail ou senha inválidos."
+  };
+
+  return messages[err?.code] || fallback;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // --- Página Pública (index.html) ---
   const copyBtn = document.getElementById("copy-link-btn");
@@ -192,8 +205,9 @@ document.addEventListener("DOMContentLoaded", () => {
           document.getElementById("login-password").value
         );
         setMsg(authStatus, "");
-      } catch {
-        setMsg(authStatus, "E-mail ou senha inválidos.", "error");
+      } catch (err) {
+        console.error("Erro ao entrar:", err);
+        setMsg(authStatus, getAuthErrorMessage(err, "E-mail ou senha inválidos."), "error");
       }
     });
   }
@@ -209,8 +223,13 @@ document.addEventListener("DOMContentLoaded", () => {
           document.getElementById("register-password").value
         );
         setMsg(authStatus, "Conta criada! Aguarde a liberação do seu UID.", "success");
-      } catch {
-        setMsg(authStatus, "Não foi possível criar a conta (verifique e-mail/senha).", "error");
+      } catch (err) {
+        console.error("Erro ao criar conta:", err);
+        setMsg(
+          authStatus,
+          getAuthErrorMessage(err, "Não foi possível criar a conta. Verifique os dados e a configuração do Firebase."),
+          "error"
+        );
       }
     });
   }
