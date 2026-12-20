@@ -22,9 +22,13 @@ function authError(error, fallback) {
     "auth/weak-password": "A senha precisa ter pelo menos 6 caracteres.",
     "auth/operation-not-allowed": "O cadastro por e-mail está desativado no Firebase.",
     "auth/too-many-requests": "Muitas tentativas. Aguarde alguns minutos.",
-    "auth/invalid-credential": "E-mail ou senha inválidos."
+    "auth/invalid-credential": "E-mail ou senha inválidos.",
+    "auth/unauthorized-domain": `Este domínio não está autorizado no Firebase: ${window.location.hostname}. Adicione-o em Authentication → Settings → Authorized domains.`,
+    "auth/network-request-failed": "Não foi possível conectar ao Firebase. Verifique sua internet e tente novamente.",
+    "auth/app-not-authorized": "Este endereço não está autorizado para usar o Firebase Authentication.",
+    "auth/invalid-api-key": "A chave do Firebase está inválida ou foi configurada incorretamente."
   };
-  return messages[error?.code] || fallback;
+  return messages[error?.code] || `${fallback} (${error?.code || "erro desconhecido"})`;
 }
 
 function compressSeal(file) {
