@@ -288,12 +288,12 @@ function initAdminProfile(user, adminData) {
       const currentData = current.exists() ? current.data() : {};
       let sealUrl = currentData.seloUrl || "";
       if (file?.files?.[0]) {
-        if (currentData.seloCriado === true && adminData.podeTrocarSelo !== true && Number(adminData.seloTrocasRestantes || 0) < 1) throw new Error("SEAL_LOCKED");
+        if (currentData.seloCriado === true && Number(adminData.seloTrocasRestantes || 0) < 1) throw new Error("SEAL_LOCKED");
         const image = file.files[0];
         if (!image.type.startsWith("image/")) throw new Error("IMAGE_FORMAT_ERROR");
         sealUrl = await compressSeal(image);
         const remaining = Math.max(0, Number(adminData.seloTrocasRestantes || 0) - 1);
-        await updateDoc(doc(db, "admins", user.uid), { seloCriado: true, podeTrocarSelo: false, seloTrocasRestantes: remaining });
+        await updateDoc(doc(db, "admins", user.uid), { seloCriado: true, seloTrocasRestantes: remaining });
       }
       await setDoc(doc(db, "perfis", user.uid), { nome: name?.value.trim() || "Administrador", contato: contact?.value.trim() || "", seloUrl, seloCriado: Boolean(sealUrl), atualizadoEm: serverTimestamp() }, { merge: true });
       setMsg(status, "Perfil salvo com sucesso.", "success");
@@ -329,7 +329,7 @@ async function loadSuperProfiles(status) {
     const item = document.createElement("article");
     item.className = "card super-profile-item";
     item.innerHTML = `<div class="super-profile-heading">${profile.seloUrl ? `<img src="${escapeHtml(profile.seloUrl)}" alt="Selo" />` : ""}<div><h3>${escapeHtml(profile.nome || adminDoc.id)}</h3><small>${escapeHtml(adminDoc.id)}</small></div></div><p>${escapeHtml(profile.contato || "Sem contato público")}</p><div class="super-actions"><button class="btn-outline allow-seal-btn" type="button">Permitir 1 troca</button><button class="btn-danger-outline revoke-admin-btn" type="button">Desativar ADM</button></div>`;
-    item.querySelector(".allow-seal-btn").addEventListener("click", async () => { await updateDoc(doc(db, "admins", adminDoc.id), { podeTrocarSelo: true, seloTrocasRestantes: Number(admin.seloTrocasRestantes || 0) + 1 }); setMsg(status, "Permissão de troca concedida.", "success"); });
+    item.querySelector(".allow-seal-btn").addEventListener("click", async () => { await updateDoc(doc(db, "admins", adminDoc.id), { seloTrocasRestantes: Number(admin.seloTrocasRestantes || 0) + 1 }); setMsg(status, "Uma troca de selo foi autorizada.", "success"); });
     item.querySelector(".revoke-admin-btn").addEventListener("click", async () => { if (!window.confirm("Desativar este ADM?")) return; await updateDoc(doc(db, "admins", adminDoc.id), { ativo: false }); setMsg(status, "ADM desativado.", "success"); });
     container.appendChild(item);
   }

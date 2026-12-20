@@ -25,14 +25,14 @@ service cloud.firestore {
     match /admins/{userId} {
       allow read: if (signedIn() && request.auth.uid == userId) || superAdmin();
       allow create: if superAdmin();
-      allow update: if superAdmin() || (signedIn() && request.auth.uid == userId && resource.data.ativo == request.resource.data.ativo && ((resource.data.get("podeTrocarSelo", false) == request.resource.data.get("podeTrocarSelo", false) && resource.data.get("seloTrocasRestantes", 0) == request.resource.data.get("seloTrocasRestantes", 0)) || (request.resource.data.get("podeTrocarSelo", false) == false && request.resource.data.get("seloTrocasRestantes", 0) <= resource.data.get("seloTrocasRestantes", 0))));
+      allow update: if superAdmin() || (signedIn() && request.auth.uid == userId && resource.data.ativo == request.resource.data.ativo && request.resource.data.get("seloTrocasRestantes", 0) <= resource.data.get("seloTrocasRestantes", 0));
       allow delete: if superAdmin();
     }
 
     match /perfis/{userId} {
       allow read: if true;
       allow create: if activeAdmin() && request.auth.uid == userId && validSealSize();
-      allow update: if superAdmin() || (activeAdmin() && request.auth.uid == userId && validSealSize() && (request.resource.data.get("seloUrl", "") == resource.data.get("seloUrl", "") || resource.data.get("seloCriado", false) != true || (get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get("podeTrocarSelo", false) == true && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get("seloTrocasRestantes", 0) > 0)));
+      allow update: if superAdmin() || (activeAdmin() && request.auth.uid == userId && validSealSize() && (request.resource.data.get("seloUrl", "") == resource.data.get("seloUrl", "") || resource.data.get("seloCriado", false) != true || get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get("seloTrocasRestantes", 0) > 0));
       allow delete: if superAdmin();
     }
 
