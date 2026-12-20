@@ -1,21 +1,40 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isAdmin() {
-      return request.auth != null &&
-        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.ativo == true;
+    function signedIn() {
+      return request.auth != null;
     }
 
-    // Leitura pública das leis
+    function activeAdmin() {
+      return signedIn() && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.ativo == true;
+    }
+
+    function superAdmin() {
+      return signedIn() && get(/databases/$(database)/documents/super/$(request.auth.uid)).data.ativo == true;
+    }
+
     match /leis/{leiId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow create, update, delete: if activeAdmin() || superAdmin();
     }
 
-    // Usuário autenticado pode ler apenas o próprio documento de permissão
     match /admins/{userId} {
-      allow read: if request.auth != null && request.auth.uid == userId;
-      allow write: if false; // Apenas pelo Console do Firebase
+      allow read: if signedIn() && request.auth.uid == userId || superAdmin();
+      allow create: if superAdmin();
+      allow update: if superAdmin() || (signedIn() && request.auth.uid == userId && resource.data.ativo == request.resource.data.ativo && ((resource.data.get("podeTrocarSelo", false) == request.resource.data.get("podeTrocarSelo", false) && resource.data.get("seloTrocasRestantes", 0) == request.resource.data.get("seloTrocasRestantes", 0)) || (request.resource.data.get("podeTrocarSelo", false) == false && request.resource.data.get("seloTrocasRestantes", 0) <= resource.data.get("seloTrocasRestantes", 0))));
+      allow delete: if superAdmin();
+    }
+
+    match /perfis/{userId} {
+      allow read: if true;
+      allow create: if activeAdmin() && request.auth.uid == userId;
+      allow update: if superAdmin() || (activeAdmin() && request.auth.uid == userId && (request.resource.data.get("seloUrl", "") == resource.data.get("seloUrl", "") || resource.data.get("seloCriado", false) != true || (get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get("podeTrocarSelo", false) == true && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get("seloTrocasRestantes", 0) > 0)));
+      allow delete: if superAdmin();
+    }
+
+    match /super/{userId} {
+      allow read: if superAdmin() || (signedIn() && request.auth.uid == userId);
+      allow write: if superAdmin();
     }
   }
 }
