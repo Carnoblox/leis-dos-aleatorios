@@ -1,7 +1,6 @@
-import { auth, db, storage } from "./firebase-config.js";
+import { auth, db } from "./firebase-config.js";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 import { doc, getDoc, getDocs, collection, query, orderBy, onSnapshot, addDoc, updateDoc, deleteDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js";
 
 const OFFICIAL_URL = "https://Carnoblox.github.io/leis-dos-aleatorios";
 const WHATSAPP_URL = "https://chat.whatsapp.com/CurUAB9Hc1fKE6jfKuZEtW?s=cl&p=a&iam=2";
@@ -26,6 +25,35 @@ function authError(error, fallback) {
     "auth/invalid-credential": "E-mail ou senha inválidos."
   };
   return messages[error?.code] || fallback;
+}
+
+function compressSeal(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("IMAGE_READ_ERROR"));
+    reader.onload = () => {
+      const image = new Image();
+      image.onerror = () => reject(new Error("IMAGE_FORMAT_ERROR"));
+      image.onload = () => {
+        const size = Math.min(320, Math.max(image.width, image.height));
+        const scale = size / Math.max(image.width, image.height);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(image.width * scale));
+        canvas.height = Math.max(1, Math.round(image.height * scale));
+        canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+        let quality = 0.86;
+        let dataUrl = canvas.toDataURL("image/webp", quality);
+        while (dataUrl.length > 280000 && quality > 0.45) {
+          quality -= 0.08;
+          dataUrl = canvas.toDataURL("image/webp", quality);
+        }
+        if (dataUrl.length > 280000) reject(new Error("IMAGE_TOO_LARGE"));
+        else resolve(dataUrl);
+      };
+      image.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
 function lawTitle(law) {
@@ -262,14 +290,14 @@ function initAdminProfile(user, adminData) {
       if (file?.files?.[0]) {
         if (currentData.seloCriado === true && adminData.podeTrocarSelo !== true && Number(adminData.seloTrocasRestantes || 0) < 1) throw new Error("SEAL_LOCKED");
         const image = file.files[0];
-        const upload = await uploadBytes(ref(storage, `selos/${user.uid}/${Date.now()}-${image.name}`), image, { contentType: image.type });
-        sealUrl = await getDownloadURL(upload.ref);
+        if (!image.type.startsWith("image/")) throw new Error("IMAGE_FORMAT_ERROR");
+        sealUrl = await compressSeal(image);
         const remaining = Math.max(0, Number(adminData.seloTrocasRestantes || 0) - 1);
         await updateDoc(doc(db, "admins", user.uid), { seloCriado: true, podeTrocarSelo: false, seloTrocasRestantes: remaining });
       }
       await setDoc(doc(db, "perfis", user.uid), { nome: name?.value.trim() || "Administrador", contato: contact?.value.trim() || "", seloUrl, seloCriado: Boolean(sealUrl), atualizadoEm: serverTimestamp() }, { merge: true });
       setMsg(status, "Perfil salvo com sucesso.", "success");
-    } catch (error) { setMsg(status, error.message === "SEAL_LOCKED" ? "Seu selo já foi confirmado e não pode ser trocado sem autorização do superadmin." : "Não foi possível salvar o perfil.", "error"); }
+    } catch (error) { setMsg(status, error.message === "SEAL_LOCKED" ? "Seu selo já foi confirmado e não pode ser trocado sem autorização do superadmin." : error.message === "IMAGE_TOO_LARGE" ? "A imagem não pôde ser comprimida o suficiente. Escolha uma imagem menor." : "Não foi possível salvar o perfil.", "error"); }
   });
 }
 
